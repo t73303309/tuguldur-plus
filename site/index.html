@@ -476,7 +476,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
           <div class="field"><label for="udTerm">Хугацаа <output id="udTermO"></output></label><input type="range" id="udTerm" min="5" max="25" step="1" value="20"></div>
           <div class="presets" id="udRate" role="group" aria-label="Жилийн хүү"><button type="button" data-r="15.6" aria-pressed="true">Голомт ногоон 15.6%</button><button type="button" data-r="18" aria-pressed="false">ХХБ 18%</button><button type="button" data-r="6" aria-pressed="false">Ипотек 6%</button></div>
         </div>
-        <div class="row"><a class="btn lime" href="#book" id="udBook">Үнэ, сул эсэхийг асуух</a><a class="btn line" href="#loan" id="udLoan">Дэлгэрэнгүй тооцоо</a><button type="button" class="btn line" id="udCopy">Мэдээлэл хуулах</button></div>
+        <div class="row"><a class="btn lime" href="#book" id="udBook">Үнэ, сул эсэхийг асуух</a><button class="btn lime" type="button" id="ud3d" hidden>3D-ээр харах</button><a class="btn line" href="#loan" id="udLoan">Дэлгэрэнгүй тооцоо</a><button type="button" class="btn line" id="udCopy">Мэдээлэл хуулах</button></div>
         <p class="note">1 м² = <span id="udPpm"></span> (3–12 давхар 4.9 сая₮, 13–16 давхар 5.1 сая₮). Сул байр, бодит үнийг борлуулалтын албанаас баталгаажуулна.</p>
       </div>
     </div>
@@ -537,7 +537,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
 <div class="facts"><div class="wrap">
   <div><b>4.9 сая₮</b><span>1 м² · 3–12 давхар</span></div>
   <div><b>5.1 сая₮</b><span>1 м² · 13–16 давхар</span></div>
-  <div><b>52–109 м²</b><span>2 болон 3 өрөө</span></div>
+  <div><b>52–110 м²</b><span>2, 3 өрөө · 5 загварын 3D план</span></div>
   <div><b>20–25 жил</b><span>Голомт банкны зээл</span></div>
   <div><b>Бэлэн</b><span>Комисс хүлээн авсан · гэрчилгээ бэлэн</span></div>
 </div></div>
@@ -588,6 +588,39 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
       <p class="note">2, 3 өрөө байр цөөн үлдсэн. Давхар тус бүрт аль хэмжээ сул байгааг борлуулалтын алба өдөр бүр шинэчилдэг тул лавлаж асуугаарай. Төлөвлөлт дээр дарж томоор харна.</p>
     </div>
   </div>
+</div></section>
+
+<style>
+.p3d{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:28px;margin-top:28px;align-items:start}
+.p3v{position:relative;height:clamp(360px,52vw,560px);border-radius:28px;overflow:hidden;background:radial-gradient(120% 90% at 50% 20%,#24406a,#13233f 70%)}
+.p3v canvas{display:block;width:100%;height:100%}
+.p3v .hint{position:absolute;left:16px;bottom:14px;color:#ffffffb0;font-size:13px;pointer-events:none;z-index:2}
+.p3v .vb{position:absolute;right:14px;top:14px;display:flex;gap:8px;z-index:2}
+.p3v .vb button{border:1px solid #ffffff40;background:#ffffff18;color:#fff;border-radius:999px;padding:8px 14px;font:600 13px Montserrat,sans-serif;cursor:pointer;backdrop-filter:blur(8px);min-height:40px}
+.p3tabs{display:flex;flex-wrap:wrap;gap:8px}
+.p3tabs button{border:1.5px solid #13233f22;background:#fff;border-radius:999px;padding:10px 16px;font:600 14px Montserrat,sans-serif;color:#13233f;cursor:pointer;min-height:44px}
+.p3tabs button[aria-pressed=true]{background:#13233f;color:#fff;border-color:#13233f}
+.p3info h3{font-size:clamp(24px,3vw,34px);margin:18px 0 4px}
+.p3info ul{list-style:none;padding:0;margin:14px 0}
+.p3info li{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid #13233f14;font-size:15px}
+.p3info li i{width:12px;height:12px;border-radius:3px;display:inline-block;margin-right:10px;vertical-align:-1px}
+.p3info li b{white-space:nowrap}
+@media(max-width:860px){.p3d{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="sec" id="p3d" style="padding-top:0"><div class="wrap">
+  <span class="tag">3D план</span>
+  <h2 style="margin-top:16px">Байраа дотор нь ороод харах шиг.</h2>
+  <p class="lead" style="max-width:60ch">Борлуулалтын албаны план зураг бүрээс, өрөө бүрийн бодит талбайгаар бүтээсэн 3D загвар. Чирж эргүүлнэ, хоёр хуруугаар томруулна.</p>
+  <div class="p3d">
+    <div class="p3v" id="p3v"><div class="vb"><button type="button" id="p3top">Дээрээс</button><button type="button" id="p3iso">3D</button></div><span class="hint">Чирж эргүүлэх · гүйлгэж томруулах</span></div>
+    <div class="p3info">
+      <div class="p3tabs" id="p3tabs" role="group" aria-label="Загвар"></div>
+      <h3 id="p3t"></h3><span class="note" id="p3s" style="margin:0"></span>
+      <ul id="p3r"></ul>
+      <div class="row"><button class="btn lime" type="button" id="p3loan">Энэ байраар зээл тооцох</button><a class="btn line" href="#book">Үзлэг товлох</a></div>
+    </div>
+  </div>
+  <p class="note">Ханын байрлалыг план зургаас дөхүүлж зурсан. Өрөөний талбай нь албан ёсны план дээрх тоо. Тавилга жишээ төдий.</p>
 </div></section>
 
 <section class="sec" id="loan" style="padding-top:0"><div class="wrap">
@@ -687,6 +720,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
 <footer><div class="wrap"><span>Төгөлдөр Плас апартмент · Худалдан авагчдад зориулсан зөвлөхийн танилцуулга сайт. Албан ёсны хуудас: <a href="https://www.facebook.com/TuguldurPlusSales">Tuguldur plus apartment Sales office</a>.</span><span>Мэдээлэл борлуулалтын албаны 2026 оны 12-р сарын зарлалд үндэслэсэн; үнэ, нөхцөл өөрчлөгдөж болно.</span></div></footer>
 
 <script src="assets/three.min.js"></script>
+<script src="assets/plan3d.js"></script>
 <script>
 {
 /* ---------- helpers ---------- */
@@ -750,10 +784,11 @@ gs.addEventListener('keydown', e => { if (e.key === 'ArrowRight') $('#gNext').cl
 const UNITS = [
   { k: '52', area: 52.06, rooms: 2, floors: [16, 16], note: '16 давхарт ганцхан' },
   { k: '56', area: 56.30, rooms: 2, floors: [15, 16], note: 'Баруун харсан, том тагттай' },
-  { k: '64', area: 64.55, rooms: 2, floors: [3, 16], img: 'assets/src/p7.jpg', note: 'Хамгийн их сонгогддог' },
-  { k: '81', area: 81.31, rooms: 3, floors: [3, 12], img: 'assets/src/p54.jpg' },
-  { k: '88', area: 88.88, rooms: 3, floors: [3, 12], img: 'assets/src/p55.jpg', note: 'Мастер унтлагын өрөөтэй' },
-  { k: '109', area: 109, rooms: 3, floors: [3, 16], img: 'assets/src/p56.jpg', note: 'Мастер унтлагын өрөөтэй' }
+  { k: 'F', area: 64.66, rooms: 2, floors: [3, 16], img: 'assets/src/p7.jpg', p3: 'F', note: 'F загвар · хамгийн их сонгогддог' },
+  { k: 'CK', area: 81.31, rooms: 3, floors: [3, 12], p3: 'CK', note: 'C|K загвар · мастертай' },
+  { k: 'BL', area: 88.88, rooms: 3, floors: [3, 12], img: 'assets/src/p55.jpg', p3: 'BL', note: 'B|L загвар · мастертай' },
+  { k: 'ADG', area: 109.70, rooms: 3, floors: [3, 16], img: 'assets/src/p54.jpg', p3: 'ADG', note: 'A|D|G загвар · хувцасны өрөөтэй' },
+  { k: 'CFI', area: 109.56, rooms: 3, floors: [3, 16], img: 'assets/src/p56.jpg', p3: 'CFI', note: 'C|F|I загвар · хувцасны өрөөтэй' }
 ];
 const PLANS = { T: UNITS };
 const LUX_PPM = 0;
@@ -845,7 +880,7 @@ $('#toBook').onclick = () => { if (!user) setTimeout(() => openAuth(), 50); if (
 drawElev(); drawUnits(); calc();
 
 /* ---------- unit detail: plan, rooms, mini loan ---------- */
-const roomsOf = u => u.rooms === 3 ? ['Зочны өрөө, гал тогоо', '2 унтлагын өрөө', u.note && u.note.includes('Мастер') ? 'Мастер унтлагын өрөө' : '3 дахь өрөө', 'Тагт'] : ['Зочны өрөө, гал тогоо', '1 унтлагын өрөө', 'Ариун цэврийн өрөө', u.k === '56' ? 'Том, уужим тагт' : 'Тагт'];
+const roomsOf = u => u.p3 && window.Plan3D ? Plan3D.PLANS3D[u.p3].rooms.map(r => `${r.n} — ${r.a.toFixed(2)} м²`) : u.rooms === 3 ? ['Зочны өрөө, гал тогоо', '2 унтлагын өрөө', u.note && u.note.includes('Мастер') ? 'Мастер унтлагын өрөө' : '3 дахь өрөө', 'Тагт'] : ['Зочны өрөө, гал тогоо', '1 унтлагын өрөө', 'Ариун цэврийн өрөө', u.k === '56' ? 'Том, уужим тагт' : 'Тагт'];
 let udU = null, udRate = 15.6;
 const ud = $('#ud');
 function openUd(u) {
@@ -859,7 +894,7 @@ function openUd(u) {
   $('#udFl').innerHTML = fl.map(f => `<option value="${f}">${f} давхар · ${mln(priceFor(f))}/м²</option>`).join('');
   if (!fits(u, floor)) floor = fl[0];
   $('#udFl').value = floor;
-  $('#udR').innerHTML = roomsOf(u).concat(['3 давхар Германы шилтэй цонх']).map(r => `<li>${r}</li>`).join('');
+  $('#udR').innerHTML = roomsOf(u).map(r => `<li>${r}</li>`).join(''); $('#ud3d').hidden = !u.p3; $('#ud3d').onclick = () => { closeUd(); show3d(u.p3); $('#p3d').scrollIntoView({ behavior: 'smooth' }); };
   udCalc(); ud.classList.add('on'); document.body.classList.add('locked'); setTimeout(() => $('#udX').focus(), 60);
 }
 function closeUd() { ud.classList.remove('on'); if (!gated) document.body.classList.remove('locked'); if (lastFocus && lastFocus.focus) lastFocus.focus(); }
@@ -888,6 +923,24 @@ $('#udCopy').onclick = () => {
   try { navigator.clipboard.writeText(t).then(() => done(1), () => done(0)); } catch (e) { done(0); }
 };
 $('#ppm').addEventListener('input', udCalc);
+
+/* ---------- 3D plans ---------- */
+const P3COL = { living: '#a9825d', bed: '#9c7756', bath: '#bcc6cf', hall: '#a88f72', store: '#937e67', balcony: '#c9d3db' };
+let p3cur = null, p3k = 'F';
+function show3d(key) {
+  if (!window.Plan3D) return; p3k = key; const p = Plan3D.PLANS3D[key], u = UNITS.find(x => x.p3 === key);
+  $$('#p3tabs button').forEach(b => b.setAttribute('aria-pressed', b.dataset.k === key));
+  $('#p3t').textContent = `${u.rooms} өрөө · ${p.area} м²`; $('#p3s').textContent = `${p.title} · ${u.floors[0]}–${u.floors[1]} давхарт · ≈ ${mln(p.area * 4900000)}-аас`;
+  $('#p3r').innerHTML = p.rooms.map(r => `<li><span><i style="background:${P3COL[r.t]}"></i>${r.n}</span><b>${r.a.toFixed(2)} м²</b></li>`).join('');
+  if (p3cur) p3cur.dispose(); $$('#p3v > .p3st').forEach(d => d.remove());
+  const st = document.createElement('div'); st.className = 'p3st'; st.style.cssText = 'position:absolute;inset:0'; $('#p3v').prepend(st);
+  p3cur = Plan3D.build(key, st);
+}
+$('#p3tabs').innerHTML = UNITS.filter(u => u.p3).map(u => `<button type="button" data-k="${u.p3}" aria-pressed="false">${u.area} м²</button>`).join('');
+$$('#p3tabs button').forEach(b => b.onclick = () => show3d(b.dataset.k));
+$('#p3top').onclick = () => p3cur && p3cur.top(); $('#p3iso').onclick = () => p3cur && p3cur.iso();
+$('#p3loan').onclick = () => { const p = Plan3D.PLANS3D[p3k]; area = p.area; $('#ppm').value = 4900000; $$('#areaP button').forEach(x => x.setAttribute('aria-pressed', +x.dataset.a === area)); calc(); $('#loan').scrollIntoView({ behavior: 'smooth' }); };
+{ const io3 = new IntersectionObserver(es => { if (es[0].isIntersecting && !p3cur) { show3d('F'); io3.disconnect(); } }, { rootMargin: '200px' }); io3.observe($('#p3v')); }
 
 /* ---------- parking ---------- */
 $('#blks').innerHTML = [['16.5 м²', '50 сая₮', 'Дулаан, хаалттай зогсоол'], ['18.5 м²', '55 сая₮', 'Илүү өргөн зай'], ['Сарын ~1.1 сая₮', 'ББСБ зээл', 'Урьдчилгаа 15%, сарын хүү 2.5%, 60 сар хүртэл, шимтгэл 0₮']].map(([a, b, c]) => `<div class="blk"><div class="row"><b>${a}</b><span>${b}</span></div><p style="margin-top:10px">${c}</p></div>`).join('');
