@@ -473,7 +473,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
         <div class="udl">
           <div class="udm"><span>Сарын төлбөр (ойролцоогоор)</span><b id="udMo">—</b><small id="udSum"></small></div>
           <div class="field"><label for="udDown">Урьдчилгаа <output id="udDownO"></output></label><input type="range" id="udDown" min="5" max="70" step="5" value="20"></div>
-          <div class="field"><label for="udTerm">Хугацаа <output id="udTermO"></output></label><input type="range" id="udTerm" min="5" max="25" step="1" value="20"></div>
+          <div class="field"><label for="udTerm">Хугацаа <output id="udTermO"></output></label><input type="range" id="udTerm" min="5" max="20" step="1" value="20"></div>
           <div class="presets" id="udRate" role="group" aria-label="Жилийн хүү"><button type="button" data-r="15.6" aria-pressed="true">Голомт ногоон 15.6%</button><button type="button" data-r="18" aria-pressed="false">ХХБ 18%</button><button type="button" data-r="6" aria-pressed="false">Ипотек 6%</button></div>
         </div>
         <div class="row"><a class="btn lime" href="#book" id="udBook">Үнэ, сул эсэхийг асуух</a><button class="btn lime" type="button" id="ud3d" hidden>3D-ээр харах</button><a class="btn line" href="#loan" id="udLoan">Дэлгэрэнгүй тооцоо</a><button type="button" class="btn line" id="udCopy">Мэдээлэл хуулах</button></div>
@@ -538,7 +538,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
   <div><b>4.9 сая₮</b><span>1 м² · 3–12 давхар</span></div>
   <div><b>5.1 сая₮</b><span>1 м² · 13–16 давхар</span></div>
   <div><b>52–110 м²</b><span>2, 3 өрөө · 5 загварын 3D план</span></div>
-  <div><b>20–25 жил</b><span>Голомт банкны зээл</span></div>
+  <div><b>20 жил хүртэл</b><span>Голомт банкны зээл</span></div>
   <div><b>Бэлэн</b><span>Комисс хүлээн авсан · гэрчилгээ бэлэн</span></div>
 </div></div>
 <div class="promo"><div class="wrap"><b>12/31 хүртэл</b><span>Байр авсан хүн бүрт цахилгаан барааны бэлэг</span><span>Ногоон зээлээр эхний 6 сар хүү 1%, зөрүүг компани төлнө</span><a href="#book" class="btn lime">Нөхцөл асуух</a></div></div>
@@ -635,7 +635,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
       <div class="field"><label for="down">Урьдчилгаа <output id="downO"></output></label><input type="range" id="down" min="5" max="70" step="5" value="20"></div>
       <div id="bankF">
         <div class="field"><label for="rate">Жилийн хүү <output id="rateO"></output></label><input type="range" id="rate" min="3" max="24" step="0.1" value="15.6"></div>
-        <div class="field"><label for="term">Хугацаа <output id="termO"></output></label><input type="range" id="term" min="5" max="25" step="1" value="20"></div>
+        <div class="field"><label for="term">Хугацаа <output id="termO"></output></label><input type="range" id="term" min="5" max="20" step="1" value="20"></div>
         <p class="lead" id="bankNote" style="margin:0;font-size:15px"></p>
         <input type="hidden" id="months" value="12">
       </div>
@@ -744,7 +744,7 @@ const rnd = s => { const x = Math.sin(s * 9301 + 49297) * 233280; return x - Mat
 const icon = d => `<svg viewBox="0 0 34 34" fill="none" stroke="#13233f" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
 const perks = [
   ['Бэлэн байр, шууд нүүнэ', 'Ашиглалтад орсон, улсын комисс хүлээн авсан. Үл хөдлөхийн анхны гэрчилгээ гарахад бэлэн.', '<path d="M5 15 17 5l12 10v14H5Z"/><path d="m12 20 4 4 7-8"/>', true],
-  ['Банкны уян хатан зээл', 'Голомт банкны ногоон болон энгийн зээл (25 жил хүртэл), ХХБ-ны орон сууцны зээл.', '<rect x="4" y="9" width="26" height="17" rx="3"/><path d="M4 15h26M9 21h5"/>'],
+  ['Банкны уян хатан зээл', 'Голомт банкны ногоон болон энгийн зээл (20 жил хүртэл), ХХБ-ны орон сууцны зээл.', '<rect x="4" y="9" width="26" height="17" rx="3"/><path d="M4 15h26M9 21h5"/>'],
   ['Дулаан зогсоол', '16.5 м² болон 18.5 м², ББСБ-ын зээлээр сард 1.1 сая₮ орчмын төлөлттэй авах боломжтой.', '<rect x="5" y="8" width="24" height="18" rx="3"/><path d="M13 21v-8h4a3 3 0 0 1 0 6h-4"/>'],
   ['Чанартай хийцлэл', 'Галд тэсвэртэй А зэрэглэлийн фасад, 3 давхар Германы шилтэй цонх.', '<rect x="7" y="5" width="20" height="24" rx="2"/><path d="M17 5v24M7 17h20"/>'],
   ['Эрчим хүчний хэмнэлт', 'Дулаан алдагдал багатай, ногоон зээлд хамрагддаг барилга. Өвлийн төлбөр бага.', '<path d="M17 30V16"/><path d="M17 16c-6 0-9-4-9-10 6 0 9 4 9 10Z"/><path d="M17 20c5 0 8-3 8-8-5 0-8 3-8 8Z"/>'],
@@ -846,7 +846,7 @@ $('#areaP').innerHTML = PRESETS.map(u => `<button type="button" data-a="${u.area
 $('#funit').innerHTML += AREAS.map(u => `<option>${u.rooms} өрөө · ${u.area} м²</option>`).join('');
 $$('#areaP button').forEach(b => b.onclick = () => { area = +b.dataset.a; $$('#areaP button').forEach(x => x.setAttribute('aria-pressed', x === b)); calc(); });
 const BANKS = {
-  golomt: { rate: 15.6, down: 20, term: 20, note: 'Голомт банкны ногоон орон сууцны зээл: урьдчилгаа 20%-аас, жилийн 15.6–16.8% (сарын 1.3–1.4%), 25 жил хүртэл.' },
+  golomt: { rate: 15.6, down: 20, term: 20, note: 'Голомт банкны ногоон орон сууцны зээл: урьдчилгаа 20%-аас, жилийн 15.6–16.8% (сарын 1.3–1.4%), 20 жил хүртэл. Ойролцоо тооцоо, эцсийн шийдвэрийг банк гаргана.' },
   golomtI: { rate: 16.8, down: 10, term: 20, note: 'Голомт банкны урьдчилгаа төлбөрийн даатгалтай зээл: урьдчилгаа 5–15%, 1 тэрбум₮ хүртэл, эхний 12 сар хүүгийн хөнгөлөлттэй. Хүү скорингоос хамаарна.' },
   tdb: { rate: 18, down: 20, term: 20, note: 'ХХБ-ны орон сууцны зээл: урьдчилгаа 20%-аас, жилийн 18% (сарын 1.5%).' }
 };
